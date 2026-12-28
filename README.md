@@ -27,7 +27,7 @@ C++ Internet Protocols (cppip)
 9 dbus-session: D-Bus session bus
 ```
 
-Select the number of the interface you want cppip to attach to.  When cppip starts, no netork traffic will be dumped to the terminal.  Use the `dump` command to set which types of traffic are displayed.
+Select the number of the interface you want cppip to attach to.  When cppip starts, no network traffic will be dumped to the terminal.  Use the `dump` command to set which types of traffic are displayed.
 
 ## Data Structures
 
