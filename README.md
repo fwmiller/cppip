@@ -6,6 +6,29 @@
 
 *cppip* uses only the stack for dynamic memory after initialization.  Stack data structures are allocated from the heap only during initialization.
 
+## Usage
+
+To build cppip, `cd` into the cppip root directory and type `make`.  You'll need to have libpcap installed on your machine.  Once the build is complete, an executable file called `cppip` will reside in the cppip directory.  Run this executable as root.
+
+`sudo ./cppip`
+
+A list of the available network interfaces will be displayed.
+
+`
+C++ Internet Protocols (cppip)
+1 ens33: (No description available)
+2 any: Pseudo-device that captures on all interfaces
+3 lo: (No description available)
+4 bluetooth0: Bluetooth adapter number 0
+5 bluetooth-monitor: Bluetooth Linux Monitor
+6 nflog: Linux netfilter log (NFLOG) interface
+7 nfqueue: Linux netfilter queue (NFQUEUE) interface
+8 dbus-system: D-Bus system bus
+9 dbus-session: D-Bus session bus
+`
+
+Select the number of the interface you want cppip to attach to.  When cppip starts, no netork traffic will be dumped to the terminal.  Use the `dump` command to set which types of traffic are displayed.
+
 ## Data Structures
 
 The most basic data structure is the buffer pointer, `buf_t`, that is simply a pointer to a byte:
