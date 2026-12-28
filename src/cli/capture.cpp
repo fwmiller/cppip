@@ -6,6 +6,7 @@
 #include <sys/ioctl.h>
 #include "arptab.h"
 #include "cppip.h"
+#include "dump.h"
 #include "stats.h"
 
 #include <pcap.h>
@@ -108,7 +109,7 @@ initialize_pcap() {
 void
 packet_handler(u_char *param, const struct pcap_pkthdr *header,
                const u_char *pkt_data) {
-    if (dump_enabled) {
+    if (df.get_flags() & DUMP_CAPTURE) {
         printf("\r\nframe %u length %u\r\n", stats.get_frame_count(),
                header->len);
         // bufdump((uint8_t *) pkt_data, header->len);
@@ -118,7 +119,7 @@ packet_handler(u_char *param, const struct pcap_pkthdr *header,
     class eth eth;
     eth.set_frame((uint8_t *) pkt_data);
     eth.set_framelen(header->len);
-    if (dump_enabled)
+    if (df.get_flags() & DUMP_ETH)
         eth.dump();
     eth.receive();
 }

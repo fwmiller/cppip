@@ -1,4 +1,5 @@
 #include "cppip.h"
+#include "dump.h"
 #include "stats.h"
 
 void
@@ -12,7 +13,7 @@ eth::receive() {
 
         class ieee802_2 llc;
         llc.set_hdr(hdr);
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_802_2)
             llc.dump();
         llc.receive();
         return;
@@ -29,7 +30,7 @@ eth::receive() {
 
         class arp arp;
         arp.set_hdr(hdr);
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_ARP)
             arp.dump();
         arp.receive();
     } break;
@@ -38,7 +39,7 @@ eth::receive() {
 
         class ipv4 ipv4;
         ipv4.set_hdr(hdr);
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_IPV4)
             ipv4.dump();
         ipv4.receive();
     } break;
@@ -47,7 +48,7 @@ eth::receive() {
 
         class ipv6 ipv6;
         ipv6.set_hdr(hdr);
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_IPV6)
             ipv6.dump();
         ipv6.receive();
     } break;

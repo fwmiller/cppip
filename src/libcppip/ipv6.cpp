@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "cppip.h"
+#include "dump.h"
 
 ipv6::ipv6() {
     this->hdr = NULL;
@@ -27,7 +28,7 @@ ipv6::receive() {
     case IP_PROTO_IPV6_ICMP: {
         class icmpv6 ic;
         ic.set_buf(this->hdr + sizeof(struct ipv6_hdr));
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_ICMP)
             ic.dump();
         ic.receive();
     } break;

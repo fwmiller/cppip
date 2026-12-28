@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "cppip.h"
+#include "dump.h"
 #include "stats.h"
 
 ipv4::ipv4() {
@@ -43,7 +44,7 @@ ipv4::receive() {
 
         class icmp icmp;
         icmp.set_buf(this->hdr + this->get_hdr_len());
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_ICMP)
             icmp.dump();
         icmp.receive();
     } break;
@@ -52,7 +53,7 @@ ipv4::receive() {
 
         class udp udp;
         udp.set_buf(this->hdr + this->get_hdr_len());
-        if (dump_enabled)
+        if (df.get_flags() & DUMP_UDP)
             udp.dump();
         udp.receive();
     } break;

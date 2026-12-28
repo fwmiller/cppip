@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "dump.h"
 #include "udp.h"
 #include "udptab.h"
 
@@ -24,7 +25,9 @@ udp::receive() {
     int len = reverse_byte_order_short(uh->len);
     q->append(this->buf + sizeof(struct udp_hdr), len);
 
-    printf("udp port %u rcvd %d bytes\r\n", port, len);
-    // q->dump_contents();
-    // printf("\r\n");
+    if (df.get_flags() & DUMP_UDP) {
+        printf("udp port %u rcvd %d bytes\r\n", port, len);
+        // q->dump_contents();
+        // printf("\r\n");
+    }
 }

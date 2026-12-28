@@ -4,10 +4,13 @@
 #include <string.h>
 #include "cli.h"
 #include "cppip.h"
+#include "dump.h"
 
 #include <pcap.h>
 
 extern pcap_t *intf_handl;
+
+class dump_flags df;
 
 void initialize_pcap();
 void packet_handler(u_char *param, const struct pcap_pkthdr *header,

@@ -8,8 +8,6 @@ static const unsigned IPV4_ADDR_LEN = 4;
 
 typedef uint8_t *buf_t;
 
-extern bool dump_enabled;
-
 #include "arp.h"
 #include "buf.h"
 #include "eth.h"

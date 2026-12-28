@@ -83,6 +83,7 @@ CLI_OBJS	:=		\
 	$(BUILD)/byteq_test.o	\
 	$(BUILD)/capture.o	\
 	$(BUILD)/cli.o		\
+	$(BUILD)/dump.o		\
 	$(BUILD)/main.o		\
 	$(BUILD)/nextarg.o
 

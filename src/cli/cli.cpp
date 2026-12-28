@@ -8,6 +8,7 @@
 #include <unistd.h>
 #include "arptab.h"
 #include "byteq.h"
+#include "dump.h"
 #include "stats.h"
 #include "udptab.h"
 
@@ -22,12 +23,75 @@ void nextarg(char *ln, int *pos, char *sep, char *arg);
 
 static void
 cmd_dump(char *cmdline, int *pos, char *sep, char *arg) {
-    memset(arg, 0, CMDLINE_LEN);
-    nextarg(cmdline, pos, sep, arg);
-    if (strcmp(arg, "on") == 0)
-        dump_enabled = true;
-    else if (strcmp(arg, "off") == 0)
-        dump_enabled = false;
+    int argcnt = 0;
+
+    for (;;) {
+        memset(arg, 0, CMDLINE_LEN);
+        nextarg(cmdline, pos, sep, arg);
+        if (strlen(arg) == 0) {
+            if (argcnt == 0) {
+                if (df.get_flags() == 0)
+                    break;
+
+                if (df.get_flags() & DUMP_CAPTURE)
+                    printf("capture ");
+                if (df.get_flags() & DUMP_ETH)
+                    printf("eth ");
+                if (df.get_flags() & DUMP_802_2)
+                    printf("802.2 ");
+                if (df.get_flags() & DUMP_ARP)
+                    printf("arp ");
+                if (df.get_flags() & DUMP_ICMP)
+                    printf("icmp ");
+                if (df.get_flags() & DUMP_IPV4)
+                    printf("ipv4 ");
+                if (df.get_flags() & DUMP_IPV6)
+                    printf("ipv6 ");
+                if (df.get_flags() & DUMP_UDP)
+                    printf("udp ");
+                if (df.get_flags() & DUMP_DHCP)
+                    printf("dhcp ");
+                if (df.get_flags() & DUMP_DNS)
+                    printf("dns ");
+                printf("\r\n");
+            }
+            break;
+        }
+        argcnt++;
+
+        if (strcmp(arg, "clear") == 0)
+            df.clear_flags();
+
+        else if (strcmp(arg, "capture") == 0)
+            df.set_flag(DUMP_CAPTURE);
+
+        else if (strcmp(arg, "eth") == 0)
+            df.set_flag(DUMP_ETH);
+
+        else if (strcmp(arg, "802.2") == 0)
+            df.set_flag(DUMP_802_2);
+
+        else if (strcmp(arg, "arp") == 0)
+            df.set_flag(DUMP_ARP);
+
+        else if (strcmp(arg, "icmp") == 0)
+            df.set_flag(DUMP_ICMP);
+
+        else if (strcmp(arg, "ipv4") == 0)
+            df.set_flag(DUMP_IPV4);
+
+        else if (strcmp(arg, "ipv6") == 0)
+            df.set_flag(DUMP_IPV6);
+
+        else if (strcmp(arg, "udp") == 0)
+            df.set_flag(DUMP_UDP);
+
+        else if (strcmp(arg, "dhcp") == 0)
+            df.set_flag(DUMP_DHCP);
+
+        else if (strcmp(arg, "dns") == 0)
+            df.set_flag(DUMP_DNS);
+    }
 }
 
 static void

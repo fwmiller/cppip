@@ -5,8 +5,6 @@
 
 static const int LEN = 16;
 
-bool dump_enabled = false;
-
 void
 bufdump(uint8_t *buf, unsigned len) {
     uint8_t *line;
